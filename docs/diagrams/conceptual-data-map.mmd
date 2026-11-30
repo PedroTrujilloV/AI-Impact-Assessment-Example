@@ -1,0 +1,78 @@
+%%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"rankSpacing": 50, "nodeSpacing": 20}}}%%
+flowchart TB
+    classDef sujeto fill:#e8f0e8,stroke:#2e7d32,stroke-width:1.5px
+    classDef responsable fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef externo fill:#f5f5f5,stroke:#777,stroke-dasharray:5 4
+    classDef modelo fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+    classDef dato fill:#ffffff,stroke:#666
+    classDef salida fill:#dbe7f4,stroke:#1a56a0,stroke-width:1.5px
+    classDef riesgo fill:#fdecea,stroke:#c0392b,stroke-width:2px,stroke-dasharray:5 4
+
+    subgraph TITULARES["Titulares de la información (personas) — datos personales"]
+        P["Pequeños y medianos productores<br/>identidad · predio · cultivo · cosecha · prácticas"]
+        E["Extensionistas y técnicos agrícolas<br/>(colectores de registros y formularios)"]
+        P -- "Diligencia de formularios<br/>(datos personales)" --> E
+    end
+
+    subgraph FUENTES["Fuentes de datos externas (terceros)"]
+        EM["Estaciones<br/>meteorológicas"]
+        SAT["Imágenes<br/>satelitales"]
+        REG["Registros públicos<br/>agropecuarios"]
+    end
+
+    subgraph MINISTERIO["Ministerio de Agricultura — Responsable del Tratamiento"]
+        FED["Federación agrícola:<br/>consulta y participación"]
+        MIN["Decide finalidades del tratamiento,<br/>consolida datos y rinde cuentas"]
+        FED -- "Vinculación de productores" --> MIN
+    end
+
+    subgraph CAPA["Datos y aliados del plan piloto"]
+        DT[("Datos de entrenamiento<br/>clima, suelo, cosechas, prácticas")]
+        DI[("Datos de entrada de usuario<br/>formularios, siembras, plagas")]
+        UNI["Universidad pública<br/>(custodia de datos; evaluación independiente)"]
+        TEC["Empresa tecnológica<br/>(Encargado; contrato por documentar)"]
+    end
+
+    subgraph MODELO["Modelo y salidas de IA"]
+        M{{"Modelo AgroClima AI<br/>predicción · clasificación · priorización"}}
+        DG[("Datos generados por IA<br/>recomendaciones, alertas, scores")]
+        M -- "Salidas" --> DG
+    end
+
+    subgraph DESTINO["Destinatarios de las salidas"]
+        ENT["Recomendaciones y alertas<br/>al productor (extensionista o plataforma)"]
+        PRIOR["Insumo para priorizar créditos<br/>y subsidios (expansión, condicionada)"]
+        T3["Terceros con uso secundario POTENCIAL<br/>(sin base legal documentada):<br/>aseguradoras · bancos · compradores"]
+    end
+
+    E -- "Registros y formularios" --> MIN
+    EM --> MIN
+    SAT --> MIN
+    REG --> MIN
+    MIN --> DT
+    MIN --> DI
+    MIN --> UNI
+    MIN --> TEC
+    DT -- "Entrenamiento" --> M
+    DI -- "Inferencia / predicción" --> M
+    UNI -. "Auditoría / evaluación" .-> M
+    TEC -- "Desarrollo y mantenimiento" --> M
+    DG --> ENT
+    DG --> PRIOR
+    DG -. "Flujo NO documentado: reutilización<br/>comercial de los datos (R-04)" .-> T3
+
+    %% enlaces invisibles solo para controlar el apilamiento vertical
+    E ~~~ EM
+    E ~~~ SAT
+    E ~~~ REG
+    E ~~~ FED
+    DT ~~~ TEC
+    ENT ~~~ T3
+
+    class P,E sujeto
+    class MIN,UNI responsable
+    class TEC,EM,SAT,REG,FED externo
+    class M,DG modelo
+    class DT,DI dato
+    class ENT,PRIOR salida
+    class T3 riesgo

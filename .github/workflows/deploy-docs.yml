@@ -1,0 +1,116 @@
+# Publica la documentación del AIIA de AgroClima AI en GitHub Pages.
+#
+# Diseño (mejores prácticas de seguridad de GitHub Actions):
+#   - El despliegue en producción solo sale de main (push) o workflow_dispatch.
+#   - Las pull requests ejecutan únicamente la validación de documentación;
+#     no construyen ni despliegan el sitio.
+#   - Permisos de menor privilegio: contents: read para todo el flujo;
+#     pages: write e id-token: write solo en build/deploy, bajo el entorno
+#     "github-pages".
+#   - Concurrency: un solo despliegue activo a la vez.
+#   - Sin servicios externos de despliegue ni credenciales adicionales.
+#
+# NOTA DE ACTIVACIÓN (repositorio privado): mientras GitHub Pages no esté
+# habilitado en el repositorio, los jobs validate y build ejecutarán con
+# normalidad (el artefacto Pages queda disponible en la ejecución), pero el
+# job deploy fallará. Para activar: Settings > Pages >
+# "Build and deploy through GitHub Actions" y volver a ejecutar el workflow
+# (workflow_dispatch) o hacer un push a main.
+
+name: Deploy documentation (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # ------------------------------------------------------------------
+  # Validación de la documentación: corre en push a main, dispatch y
+  # pull requests. Verifica archivos requeridos, links relativos,
+  # sintaxis Mermaid básica, SVG bien formados, DOCX legible y el
+  # propio YAML de este flujo. Después valida el estilo con Vale.
+  # ------------------------------------------------------------------
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validar documentación y assets
+        run: python3 scripts/validate_docs.py
+
+      - name: Validar estilo con Vale (informe ES)
+        run: |
+          curl -sLO https://github.com/ValeStyle/Vale/releases/latest/download/vale_$(uname -s)_x86_64.zip
+          unzip -o vale_*.zip -d vale-bin > /dev/null
+          echo "$PWD/vale-bin" >> "$GITHUB_PATH"
+          vale docs/index.md docs/evaluation-process.md docs/diagrams/README.md
+
+      - name: Validar estilo con Vale (traducción EN)
+        run: vale --config=vale_eng.ini docs/index_eng.md
+
+  # ------------------------------------------------------------------
+  # Build del sitio: solo main / workflow_dispatch. Conversión de
+  # docs/ a HTML estático con Python (librería `markdown`); los
+  # diagramas Mermaid ya vienen pre-renderizados (SVG/PNG en el repo),
+  # por lo que el build no requiere Node.js ni plugins.
+  # ------------------------------------------------------------------
+  build:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias del sitio
+        run: python3 -m pip install --quiet markdown
+
+      - name: Construir el sitio
+        run: python3 scripts/build_site.py --src docs --dest docs/.output
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.output
+
+  # ------------------------------------------------------------------
+  # Deploy: solo main / workflow_dispatch. Fallerá hasta que Pages
+  # esté habilitado en el repositorio (ver nota de activación).
+  # ------------------------------------------------------------------
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

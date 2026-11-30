@@ -1,0 +1,60 @@
+flowchart LR
+    classDef ev fill:#fdecea,stroke:#c0392b
+    classDef med fill:#fff6e0,stroke:#b9770e
+    classDef bajo fill:#e8f0e8,stroke:#2e7d32
+    classDef trata fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef ctrl fill:#f3e5f5,stroke:#6a1b9a
+
+    subgraph INHERENTE["Riesgos inherentes del sistema"]
+        R01["R-01 Datos escasos o no representativos<br/>(baja cobertura de datos) — MUY ALTO"]
+        R02["R-02 Exclusión de productores sin conectividad — MUY ALTO"]
+        R03["R-03 Discriminación en priorización de beneficios — MUY ALTO"]
+        R07["R-07 Ausencia de explicación y debido proceso — MUY ALTO"]
+        R04["R-04 Uso secundario no autorizado de datos — ALTO"]
+        R09["R-09 Responsabilidad difusa entre aliados — ALTO"]
+        R11["R-11 Incumplimiento de transparencia (Directiva 007) — ALTO"]
+        R05["R-05 Degradación del modelo (cambio climático) — MEDIO"]
+        R06["R-06 Tensión con conocimiento tradicional — MEDIO"]
+        R08["R-08 Seguridad de la información — MEDIO"]
+        R12["R-12 Pérdida de confianza institucional — MEDIO"]
+        R10["R-10 Huella energética y de recursos — BAJO"]
+    end
+
+    subgraph TRATAMIENTO["Decisión de tratamiento del riesgo"]
+        EVITAR["EVITAR / ELIMINAR<br/>no habilitar la priorización<br/>de créditos y subsidios hasta<br/>verificar mitigación"]
+        REDUCIR["REDUCIR / MITIGAR<br/>controles técnicos, organizacionales,<br/>legales y sociales (G)"]
+        ACEPTAR["ACEPTAR<br/>R-10, con justificación,<br/>responsable y monitoreo"]
+    end
+
+    subgraph CONTROLES["Grupos de salvaguardas (Sección G)"]
+        G1["G.1 Técnicas<br/>umbral de cobertura de datos · validación por subgrupos ·<br/>explicaciones de resultados · bitácoras · seguridad"]
+        G2["G.2 Organizacionales<br/>comité de gobernanza de IA · asignación de responsabilidades ·<br/>supervisión humana con poder de sobreescritura · evaluación periódica"]
+        G3["G.3 Legales y procedimentales<br/>autorización documentada · aviso de privacidad · limitación de finalidad ·<br/>canal de objeción · publicación según Directiva 007"]
+        G4["G.4 Sociales y participativas<br/>consulta previa a comunidades étnicas · participación de la federación ·<br/>piloto controlado · canales no digitales"]
+    end
+
+    R03 --> EVITAR
+    EVITAR --> G3
+    EVITAR --> G2
+    R01 --> REDUCIR
+    R02 --> REDUCIR
+    R04 --> REDUCIR
+    R05 --> REDUCIR
+    R06 --> REDUCIR
+    R07 --> REDUCIR
+    R08 --> REDUCIR
+    R09 --> REDUCIR
+    R11 --> REDUCIR
+    R12 --> REDUCIR
+    REDUCIR --> G1
+    REDUCIR --> G2
+    REDUCIR --> G3
+    REDUCIR --> G4
+    R10 --> ACEPTAR
+
+    class R01,R02,R03,R07 ev
+    class R04,R09,R11 ev
+    class R05,R06,R08,R12 med
+    class R10 bajo
+    class EVITAR,REDUCIR,ACEPTAR trata
+    class G1,G2,G3,G4 ctrl

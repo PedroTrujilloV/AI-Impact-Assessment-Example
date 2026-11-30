@@ -1,0 +1,31 @@
+flowchart TB
+    classDef fase fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef condicion fill:#fff6e0,stroke:#b9770e
+    classDef alerta fill:#fdecea,stroke:#c0392b
+    classDef ok fill:#e8f0e8,stroke:#2e7d32
+
+    F1["FASE 1 · Evaluación de impacto (ESTE INFORME)<br/>Revisión documental · clasificación de riesgo ·<br/>identificación de impactos · decisión AIIA"]
+    F2["FASE 2 · Aprobación condicionada<br/>Piloto limitado a zonas con cobertura de datos<br/>verificada y solo para recomendación agrícola"]
+    F3["FASE 3 · Implementación de salvaguardas (G)<br/>Autorización documentada · explicaciones en lenguaje<br/>claro · supervisión humana · canal de objeción ·<br/>publicación (Directiva 007) · consulta a comunidades"]
+    F4["FASE 4 · Monitoreo continuo del piloto<br/>Métricas por subgrupo · auditoría de datos ·<br/>registro de incidentes y decisiones · informe trimestral"]
+    F5{"FASE 5 · Reevaluación AIIA<br/>¿Riesgo residual aceptable y<br/>salvaguardas verificadas?"}
+    F6["FASE 6 · Decisión de escalamiento<br/>Expansión nacional · nueva evaluación de impacto ·<br/>solo entonces: priorización de créditos, subsidios,<br/>seguros y asistencia técnica (con revisión humana)"]
+
+    COND["CONDICIONES (H)<br/>1. Alcanzables y verificables por el Ministerio<br/>2. Con responsable y plazo asignado<br/>3. Incumplimiento ⇒ suspensión de la fase"]
+
+    T1["DESENCADENADORES DE REEVALUACIÓN<br/>Cambio de modelo, datos o finalidad ·<br/>expansión a nuevas zonas · cambio normativo ·<br/>incidente grave · nueva evidencia de sesgo"]
+
+    NO["NO ⇒ CONTINUAR PILOTO<br/>sin escalar · plan de remediación ·<br/>nueva fecha de reevaluación"]
+    SI["SÍ ⇒ PROGRESAR A FASE 6"]
+
+    F1 --> F2 --> F3 --> F4 --> F5
+    F5 -->|cumplen condiciones| F6
+    F5 -->|no cumplen| NO
+    NO --> F4
+    T1 --> F5
+    F2 -.-> COND
+
+    class F1,F2,F3,F4,F6 fase
+    class F5,COND condicion
+    class T1,NO alerta
+    class SI ok

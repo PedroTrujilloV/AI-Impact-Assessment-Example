@@ -1,0 +1,54 @@
+flowchart TB
+    classDef etapa fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef modelo fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+    classDef externo fill:#f5f5f5,stroke:#777,stroke-dasharray:5 4
+    classDef incierto fill:#fdecea,stroke:#c0392b,stroke-dasharray:5 4
+
+    subgraph PROD["Productores (titulares) — fuera de la organización"]
+        P1["1. Interacción del usuario<br/>Productores y extensionistas diligencian<br/>formularios (identidad, predio, cultivo, fechas,<br/>prácticas, reportes de plagas)"]
+    end
+
+    subgraph MIN["Ministerio de Agricultura (Responsable del Tratamiento)"]
+        C2["2. Recolección<br/>Extensionistas y registros institucionales"]
+        T3["3. Transmisión<br/>Canales de datos (plataforma, API, medios<br/>digitales y presenciales)"]
+        PR4["4. Procesamiento<br/>Limpieza, validación, unión con datos de<br/>clima, suelo y satélites"]
+        S5[("5. Almacenamiento / recuperación<br/>Base de datos del sistema<br/>(ubicación de hosting: NO documentada)")]
+        L9["9. Registro y monitoreo<br/>Bitácoras de decisiones, alertas y versionado<br/>(NO documentado)"]
+        R10["10. Retención, corrección o supresión<br/>Ejercicio de derechos de los titulares<br/>(acceso, rectificación, supresión, oposición)"]
+    end
+
+    subgraph MODELO["Modelo de IA"]
+        M6["6. Procesamiento por el modelo<br/>Entrenamiento y/o inferencia con datos<br/>historicos y actuales del predio"]
+        G7["7. Generación de la respuesta o predicción<br/>Fecha de siembra, fertilización, alertas,<br/>rendimiento, score de prioridad"]
+    end
+
+    subgraph ENTREGA["Entrega y uso"]
+        D8["8. Entrega al usuario o destinatario<br/>Recomendación al productor (vía extensionista<br/>o plataforma digital)"]
+        USO["Uso en decisiones de siembra, fertilización,<br/>prevención y —expansión— priorización de<br/>créditos y subsidios"]
+    end
+
+    subgraph EXT["Servicios externos (terceros)"]
+        EXT1["Proveedores de datos climáticos<br/>y satelitales"]
+        CLOUD["Infraestructura de cómputo / nube<br/>(proveedor: NO documentado)"]
+    end
+
+    P1 --> C2
+    C2 --> T3
+    T3 --> PR4
+    PR4 --> S5
+    S5 --> M6
+    M6 --> G7
+    G7 --> D8
+    D8 --> USO
+    D8 --> L9
+    S5 --> L9
+    PR4 --> L9
+    R10 -.-> S5
+    EXT1 --> T3
+    CLOUD --> M6
+    CLOUD --> S5
+    L9 --> R10
+
+    class P1,C2,T3,PR4,S5,M6,G7,D8,USO,R10 etapa
+    class L9 incierto
+    class CLOUD,EXT1 externo
