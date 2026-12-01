@@ -11,9 +11,11 @@ Usage:
 Notes:
   - Mermaid diagrams are pre-rendered (SVG/PNG in the repo), so the build
     does not require Node.js.
-  - The Spanish report (index_es.md) contains LaTeX math; KaTeX is loaded
-    client-side (CDN) and rendered in the browser. The English report has
-    no math blocks, so the script tag is harmless there.
+  - The reports contain LaTeX math; KaTeX is loaded client-side (CDN,
+    stylesheet included) and rendered in the browser. Math spans are
+    protected with placeholders before Markdown conversion, because the
+    markdown library treats LaTeX backslashes as escape characters
+    (\\linebreak -> <br>, \\{ -> {), which corrupts the formulas.
 """
 
 from __future__ import annotations
@@ -35,6 +37,13 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<!--
+  KaTeX stylesheet: required so the MathML accessibility layer that KaTeX
+  emits alongside each formula gets visually clipped. Without it the math
+  renders twice (visual HTML + raw MathML text).
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@{katex}/dist/katex.min.css"
+  crossorigin="anonymous">
 <style>
 :root {{ color-scheme: light; }}
 body {{
@@ -113,6 +122,34 @@ NAV_LINKS = [
     ("Espa\u00f1ol", "index_es.html"),
 ]
 
+# Display math ($$...$$, possibly multi-line) or inline math ($...$,
+# single line). Display alternation first so $$ is never split in half.
+MATH_RE = re.compile(r"\$\$[\s\S]+?\$\$|\$[^\n$]+?\$")
+
+
+def protect_math(text: str) -> tuple[str, list[str]]:
+    """Replace math spans with markdown-inert placeholders.
+
+    Returns the protected text and the list of original formulas, which
+    are restored after the markdown conversion.
+    """
+    formulas: list[str] = []
+
+    def repl(match: re.Match) -> str:
+        formulas.append(match.group(0))
+        return f" ZMATH{len(formulas) - 1}Z "
+
+    return MATH_RE.sub(repl, text), formulas
+
+
+def restore_math(body: str, formulas: list[str]) -> str:
+    """Put the original formulas back where the placeholders were."""
+
+    def repl(match: re.Match) -> str:
+        return formulas[int(match.group(1))]
+
+    return re.sub(r"ZMATH(\d+)Z", repl, body)
+
 
 def first_heading(text: str) -> str:
     match = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
@@ -124,11 +161,14 @@ def convert(src_md: Path, dest: Path) -> None:
     title = first_heading(text)
     lang = "es" if src_md.stem == "index_es" else "en"
 
+    protected, formulas = protect_math(text)
     body = markdown.markdown(
-        text,
+        protected,
         extensions=["tables", "fenced_code", "sane_lists"],
         output_format="html5",
     )
+    if formulas:
+        body = restore_math(body, formulas)
 
     nav = " ".join(
         f'<a href="{href}">{html.escape(label)}</a>' for label, href in NAV_LINKS
