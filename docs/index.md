@@ -1,12 +1,17 @@
-# AI Impact Assessment: AgroClima AI
+# AI Impact Assessment (in a hypothetical case): AgroClima AI  
+**Pedro Trujillo Vargas**  
+pe.trujillo@uniandes.edu.co  
+**Maestría en Inteligencia Artificial**  
+**Universidad de Los Andes**  
+**Ética de la IA**  
 
-**System assessed:** AgroClima AI, an agricultural recommendation system
-**Requested by:** Ministry of Agriculture (legal department, ethics committee, and technical team), in alliance with a public university, an agricultural federation, and a technology company
-**Assessment:** Senior AI Impact Assessment Specialist, independent assessment, pre-deployment and pre-expansion
-**Jurisdiction:** Republic of Colombia
-**Date:** November 27, 2026 · **Version:** 1.2 EN (English translation of Spanish v1.2, dated November 25, 2026)
-**Methodology:** AI Impact Assessment (AIIA) v2.0, complemented with the Fundamental Rights and Algorithms Impact Assessment (FRAIA) and the Ethical-Legal Toolkit, adapted to the applicable Colombian legal framework
-**Status of the system assessed:** pilot in operation; assessment requested before national expansion and before use as an input for prioritizing credit, subsidies, agricultural insurance, and technical assistance
+**System assessed:** AgroClima AI, an agricultural recommendation system  
+**Requested by:** Ministry of Agriculture (legal department, ethics committee, and technical team), in alliance with a public university, an agricultural federation, and a technology company  
+**Assessment:** AI Impact Assessment (independent assessment, pre-deployment and pre-expansion)  
+**Jurisdiction:** Republic of Colombia  
+**Date:** November 27, 2026 · **Version:** 1.2 EN (English translation of Spanish v1.2, dated November 25, 2026)  
+**Methodology:** AI Impact Assessment (AIIA) v2.0, complemented with the Fundamental Rights and Algorithms Impact Assessment (FRAIA) and the Ethical-Legal Toolkit, adapted to the applicable Colombian legal framework  
+**Status of the system assessed:** pilot in operation; assessment requested before national expansion and before use as an input for prioritizing credit, subsidies, agricultural insurance, and technical assistance  
 
 > **Confidentiality and use notice.** This document contains information relevant to the system's governance. The full version is subject to the right of access to public information (Ley 1712 de 2014), with the applicable legal exceptions. Publication of the summary and of the main findings is mandatory for the uses that Joint Directive 007 de 2025 requires.
 

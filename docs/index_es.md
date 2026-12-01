@@ -1,22 +1,18 @@
-<div align="center">
-
-
 # Evaluación de Impacto de IA en un Caso Hipotético: AgroClima AI
-**Pedro Trujillo Vargas**
-pe.trujillo@uniandes.edu.co 
-**Maestría en Inteligencia Artificial**
-**Universidad de Los Andes**
-**Ética de la IA**
+**Pedro Trujillo Vargas**  
+pe.trujillo@uniandes.edu.co  
+**Maestría en Inteligencia Artificial**  
+**Universidad de Los Andes**  
+**Ética de la IA**  
 
-</div>
 
-**Sistema evaluado:** AgroClima AI — sistema de recomendaciones agrícolas
-**Solicitante:** Ministerio de Agricultura (área jurídica, comité de ética y equipo técnico), en alianza con una universidad pública, una federación agrícola y una empresa tecnológica
-**Evaluación:** Evaluación de Impacto de IA (evaluación independiente, pre-deploy y pre-expansión)
-**Jurisdicción:** República de Colombia
-**Fecha:** 25 de noviembre de 2026 · **Versión:** 1.2
-**Metodología:** AI Impact Assessment (AIIA) v2.0, complementada con el Impact Assessment Fundamental Rights and Algorithms (FRAIA) y el Toolkit Ético-Legal, adaptadas al marco legal colombiano vigente
-**Estado del sistema evaluado:** plan piloto en operación; se solicita evaluación previa a la expansión nacional y al uso como insumo de priorización de créditos, subsidios, seguros agropecuarios y asistencia técnica
+**Sistema evaluado:** AgroClima AI — sistema de recomendaciones agrícolas  
+**Solicitante:** Ministerio de Agricultura (área jurídica, comité de ética y equipo técnico), en alianza con una universidad pública, una federación agrícola y una empresa tecnológica  
+**Evaluación:** Evaluación de Impacto de IA (evaluación independiente, pre-deploy y pre-expansión)  
+**Jurisdicción:** República de Colombia  
+**Fecha:** 25 de noviembre de 2026 · **Versión:** 1.2  
+**Metodología:** AI Impact Assessment (AIIA) v2.0, complementada con el Impact Assessment Fundamental Rights and Algorithms (FRAIA) y el Toolkit Ético-Legal, adaptadas al marco legal colombiano vigente  
+**Estado del sistema evaluado:** plan piloto en operación; se solicita evaluación previa a la expansión nacional y al uso como insumo de priorización de créditos, subsidios, seguros agropecuarios y asistencia técnica  
 
 > **Aviso de confidencialidad y uso.** Este documento contiene información relevante para la gobernanza del sistema. La versión íntegra está sujeta al derecho de acceso a la información pública (Ley 1712 de 2014) con las excepciones legales aplicables. La publicación del resumen y de los hallazgos principales es obligatoria para los usos que la Directiva Conjunta 007 de 2025 exige.
 
