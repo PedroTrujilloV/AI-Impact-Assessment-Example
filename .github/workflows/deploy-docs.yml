@@ -63,7 +63,7 @@ jobs:
             https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz
           tar xzf vale.tar.gz -C vale-bin
           echo "$PWD/vale-bin" >> "$GITHUB_PATH"
-          vale --version
+          ./vale-bin/vale --version
 
       - name: Validar estilo con Vale (informe ES)
         run: vale docs/index_es.md docs/diagrams/README.md
