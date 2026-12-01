@@ -1,0 +1,31 @@
+flowchart TB
+    classDef phase fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef condition fill:#fff6e0,stroke:#b9770e
+    classDef alert fill:#fdecea,stroke:#c0392b
+    classDef ok fill:#e8f0e8,stroke:#2e7d32
+
+    F1["PHASE 1 · Impact assessment (THIS REPORT)<br/>Document review · risk classification ·<br/>identification of impacts · AIIA decision"]
+    F2["PHASE 2 · Conditional approval<br/>Pilot limited to zones with verified data coverage<br/>and to the agricultural recommendation function only"]
+    F3["PHASE 3 · Safeguard implementation (G)<br/>Documented authorization · plain-language<br/>explanations · human oversight · objection channel ·<br/>publication (Directive 007) · consultation with communities"]
+    F4["PHASE 4 · Continuous pilot monitoring<br/>Subgroup metrics · data audit ·<br/>incident and decision logs · quarterly report"]
+    F5{"PHASE 5 · AIIA reassessment<br/>Is the residual risk acceptable and<br/>are the safeguards verified?"}
+    F6["PHASE 6 · Scale-up decision<br/>National expansion · new impact assessment ·<br/>only then: prioritization of credit, subsidies,<br/>insurance, and technical assistance (with human review)"]
+
+    COND["CONDITIONS (H)<br/>1. Achievable and verifiable by the Ministry<br/>2. With an assigned responsible party and deadline<br/>3. Non-compliance ⇒ phase suspension"]
+
+    T1["REASSESSMENT TRIGGERS<br/>Model, data, or purpose change ·<br/>expansion to new zones · legal change ·<br/>serious incident · new evidence of bias"]
+
+    NO["NO ⇒ CONTINUE PILOT<br/>without scaling · remediation plan ·<br/>new reassessment date"]
+    SI["YES ⇒ PROCEED TO PHASE 6"]
+
+    F1 --> F2 --> F3 --> F4 --> F5
+    F5 -->|conditions met| F6
+    F5 -->|conditions not met| NO
+    NO --> F4
+    T1 --> F5
+    F2 -.-> COND
+
+    class F1,F2,F3,F4,F6 phase
+    class F5,COND condition
+    class T1,NO alert
+    class SI ok

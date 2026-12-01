@@ -1,8 +1,8 @@
-# AI Impact Assessment — AgroClima AI
+# AI Impact Assessment: AgroClima AI
 
-**System assessed:** AgroClima AI — agricultural recommendation system
+**System assessed:** AgroClima AI, an agricultural recommendation system
 **Requested by:** Ministry of Agriculture (legal department, ethics committee, and technical team), in alliance with a public university, an agricultural federation, and a technology company
-**Assessment:** Senior AI Impact Assessment Specialist — independent assessment, pre-deployment and pre-expansion
+**Assessment:** Senior AI Impact Assessment Specialist, independent assessment, pre-deployment and pre-expansion
 **Jurisdiction:** Republic of Colombia
 **Date:** November 27, 2026 · **Version:** 1.2 EN (English translation of Spanish v1.2, dated November 25, 2026)
 **Methodology:** AI Impact Assessment (AIIA) v2.0, complemented with the Fundamental Rights and Algorithms Impact Assessment (FRAIA) and the Ethical-Legal Toolkit, adapted to the applicable Colombian legal framework
@@ -42,11 +42,11 @@ The XAI literature distinguishes pre-hoc explanations (interpretable design), po
 
 ### 1.6 Algorithmic bias, fairness, and discrimination
 
-Bias can be pre-existing (inherited from the data and from society), technical (design), or emergent (context of use) (Friedman and Nissenbaum, 1996). Research on disparate-impact discrimination shows that a system can be discriminatory in its effect on a group even if not by intent or by explicit variables (Barocas and Selbst, 2016; ProPublica, 2016). Fairness metrics (demographic parity, equality of opportunity, calibration) are mutually incompatible in general conditions, so choosing metrics is a political decision that must be documented (Calders and Verwer, 2010; Chouldechova, 2017; Hardt, Price, and Srebro, 2016; Kleinberg, Mullainathan, and Raghavan, 2017). In AgroClima AI the relevant risk is structural: if historical data come predominantly from technologicalized and connected holdings, the model may "not see" rural, Indigenous, and Afro-Colombian communities and, in subsidy prioritization, reproduce or aggravate exclusion (Sections D and E.2). The Dutch childcare-benefits scandal (Amnesty International, 2021) documents what happens when an algorithmic system uses proxy factors (nationality as a fraud-risk factor) against families of Antillean origin and low income, with no effective objection channel: unfounded accusations for years, debt, evictions, and the fall of the cabinet in 2021. It is the clearest precedent that disparate-impact discrimination and opacity are real risks, not hypothetical ones.
+Bias can be pre-existing (inherited from the data and from society), technical (design), or emergent (context of use) (Friedman and Nissenbaum, 1996). Research on disparate-impact discrimination shows that a system can be discriminatory in its effect on a group even if not by intent or by explicit variables (Barocas and Selbst, 2016; ProPublica, 2016). Fairness metrics (demographic parity, equality of opportunity, calibration) are mutually incompatible in general conditions, so choosing metrics is a political decision that must be documented (Calders and Verwer, 2010; Chouldechova, 2017; Hardt, Price, and Srebro, 2016; Kleinberg, Mullainathan, and Raghavan, 2017). In AgroClima AI the relevant risk is structural: if historical data come predominantly from technology-intensive and connected holdings, the model may "not see" rural, Indigenous, and Afro-Colombian communities and, in subsidy prioritization, reproduce or aggravate exclusion (Sections D and E.2). The Dutch childcare benefits scandal (Amnesty International, 2021) documents what happens when an algorithmic system uses proxy factors (nationality as a fraud-risk factor) against families of Antillean origin and low income, with no effective objection channel: unfounded accusations for years, debt, evictions, and the fall of the cabinet in 2021. It is the clearest precedent that disparate-impact discrimination and opacity are real risks, not hypothetical ones.
 
 ### 1.7 Privacy and personal data protection
 
-Personal data processing in Colombia is governed by Ley 1581 de 2012 and Decreto 1377 de 2013, with the SIC as supervisory authority. The SIC's External Circular 002 de 2024 extends these principles to AI systems: balancing on the grounds of suitability, necessity, reasonableness, and proportionality; a documented privacy impact study when the risk is high; data truthfulness and quality; and the right of data subjects to be informed about the processing "at any time and without restriction." The Ibero-American Network for Data Protection (RIPD) recommendations for AI (2019) add purpose limitation and the prohibition of commercial reuse without a new legal basis — a central point given the documented concern of peasant organizations that the data could be used by insurers, banks, and buyers.
+Personal data processing in Colombia is governed by Ley 1581 de 2012 and Decreto 1377 de 2013, with the SIC as supervisory authority. The SIC's External Circular 002 de 2024 extends these principles to AI systems: balancing on the grounds of suitability, necessity, reasonableness, and proportionality; a documented privacy impact study when the risk is high; data truthfulness and quality; and the right of data subjects to be informed about the processing "at any time and without restriction." The Ibero-American Network for Data Protection (RIPD) recommendations for AI (2019) add purpose limitation and the prohibition of commercial reuse without a new legal basis, a central point given the documented concern of peasant organizations that the data could be used by insurers, banks, and buyers.
 
 ### 1.8 Fundamental rights, equality, and special protection
 
@@ -54,7 +54,7 @@ The FRAIA (Netherlands Ministry of the Interior and Kingdom Relations, 2022) org
 
 ### 1.9 Human oversight
 
-Meaningful human oversight requires that a competent person can understand the system, intervene, correct or override its outputs, and be accountable (analogous to Art. 14 of Regulation (EU) 2024/1689, used here as an analytical reference and not as applicable law). In Colombia, ruling T-323 de 2024 set twelve criteria for AI use in the judiciary — among them "non-substitution of human rationality," transparency, and human control — and ordered the issuance of the corresponding guidelines; the PCSJA24-12243 de 2024 agreement operationalized them and attributes to the judicial official every decision made with AI support. This standard applies to the Ministry's prioritization decisions: the system's score is input, not the decision.
+Meaningful human oversight requires that a competent person can understand the system, intervene, correct or override its outputs, and be accountable (analogous to Art. 14 of Regulation (EU) 2024/1689, used here as an analytical reference and not as applicable law). In Colombia, ruling T-323 de 2024 set twelve criteria for AI use in the judiciary (among them "non-substitution of human rationality," transparency, and human control) and ordered the issuance of the corresponding guidelines; the PCSJA24-12243 de 2024 agreement operationalized them and attributes to the judicial official every decision made with AI support. This standard applies to the Ministry's prioritization decisions: the system's score is input, not the decision.
 
 ### 1.10 AI governance and risk management
 
@@ -84,7 +84,7 @@ AgroClima AI is a pilot-stage AI system that generates agricultural recommendati
 
 **Affected populations.** Directly: data-holding producer users and extension agents and agricultural technicians. Indirectly: peasant, Indigenous, and Afro-Colombian communities with lower connectivity; insurers, banks, and buyers in a secondary use of the data; the entity that allocates resources.
 
-**Scope.** Includes the pilot-to-national-production life cycle and both functions (recommendation and prioritization). Excludes the internal financial management of each holding and third-party systems that consume the outputs.
+**Scope.** Includes the life cycle from pilot to national production and both functions (recommendation and prioritization). Excludes the internal financial management of each holding and third-party systems that consume the outputs.
 
 **Limitations.** No technical documentation of the model, validation metrics, evidence of consent, security controls, or definition of responsibilities is on record; the gaps are listed in Annex B and condition the decision.
 
@@ -116,15 +116,15 @@ AgroClima AI is a pilot-stage AI system that generates agricultural recommendati
 
 Figure 1 identifies the data subjects, the controller and the processor, the external sources, the data-and-model layer, and the potential secondary-use flow (not documented, without legal basis) to insurers, banks, and buyers.
 
-![Figure 1. Conceptual map of data and responsibilities — AgroClima AI](diagrams/conceptual-data-map.svg)
+![Figure 1. Conceptual map of data and responsibilities (AgroClima AI)](diagrams/conceptual-data-map_en.svg)
 
-Source: own elaboration. (Figure labels appear in Spanish, the language of the original rendering.)
+Source: own elaboration.
 
 ### C.2 Personal data flow analysis
 
 Figure 2 represents the personal-data lifecycle in ten stages, with the Ministry's organizational boundary, external services (weather, satellites, computing), and the stages that are not documented (hosting, logs) marked in red. No flow is represented as implemented unless the case study evidences it.
 
-![Figure 2. Personal data lifecycle flow — AgroClima AI](diagrams/personal-data-flow.svg)
+![Figure 2. Personal data lifecycle flow (AgroClima AI)](diagrams/personal-data-flow_en.svg)
 
 Source: own elaboration.
 
@@ -159,11 +159,11 @@ Positive and negative effects on individuals, groups, the institution, and socie
 
 ### E.1 Technical risks
 
-R-01 **Scarce or unrepresentative data:** in low-coverage areas the model is less reliable (acknowledged by the technical team); if the data come from technologicalized holdings, inference generalizes poorly (affects: truthful information — Ley 1581/2012; non-discrimination — Art. 13 of the Constitution; rural, Indigenous, and Afro-Colombian communities). R-05 **Degradation:** climate change alters the training distributions; without retraining, recommendations age. R-08 **Security:** unauthorized access or poisoning of holding data; affects privacy and security.
+R-01 **Scarce or unrepresentative data:** in low-coverage areas the model is less reliable (acknowledged by the technical team); if the data come from technology-intensive holdings, inference generalizes poorly (affects: truthful information (Ley 1581/2012); non-discrimination (Art. 13 of the Constitution); rural, Indigenous, and Afro-Colombian communities). R-05 **Degradation:** climate change alters the training distributions; without retraining, recommendations age. R-08 **Security:** unauthorized access or poisoning of holding data; affects privacy and security.
 
 ### E.2 Ethical risks
 
-R-02 **Digital exclusion:** without internet, phones, or technical assistance, producers are left out and technologicalized holdings are favored (equality, Art. 13 of the Constitution; non-discrimination, Ley 1482/2011). R-03 **Discrimination in prioritization:** disparate impact on groups by effect, without explicit ethnic variables (Barocas and Selbst, 2016; Ramírez-Bustamante and Páez, n.d.); territorial stigmatization. R-06 **Tension with traditional knowledge:** erodes the producer's autonomy and peasant knowledge.
+R-02 **Digital exclusion:** without internet, phones, or technical assistance, producers are left out and technology-intensive holdings are favored (equality, Art. 13 of the Constitution; non-discrimination, Ley 1482/2011). R-03 **Discrimination in prioritization:** disparate impact on groups by effect, without explicit ethnic variables (Barocas and Selbst, 2016; Ramírez-Bustamante and Páez, n.d.); territorial stigmatization. R-06 **Tension with traditional knowledge:** erodes the producer's autonomy and peasant knowledge.
 
 ### E.3 Legal risks
 
@@ -244,12 +244,12 @@ The recommendation function is necessary and proportionate in areas with verifie
 
 **Source of the technique.** The probability × consequence matrix with ordinal scales is a standard risk-assessment technique, documented in: NIST SP 800-30 Rev. 1 (2015), Appendix I, pp. I-1 and I-2 (Table I-2, likelihood–impact combination scale; Table I-3, risk levels; the appendix states that the scales "can be used as a starting point with appropriate tailoring"), and in the multiplicative rule of §3.7 (Step 7: Risk Determination) of the original 2012 edition; and in ISO/IEC 31010:2019, §6.3.7.1 (risk measures as a combination of consequence and likelihood) and §B.10.3 (consequence/likelihood matrix, pp. 113–117, example in Figure B.17, p. 115). The ISO/IEC 31010 warnings about operations on ordinal scales justify presenting the product here as an unmeasured expert estimate, with its own documented thresholds as the assessment's criterion.
 
-**Table R-1. Risk register — AgroClima AI (national expansion + prioritization)**
+**Table R-1. Risk register (AgroClima AI; national expansion + prioritization)**
 
 | ID | Category | Description | Affected parties | P | S | Inherent | Safeguard (proposed) | Estimated residual | Treatment | Responsible party |
 |---|---|---|---|---|---|---|---|---|---|---|
 | R-01 | Technical | Scarce or unrepresentative historical data in low-coverage areas; unreliable recommendations | Producers in rural areas, Indigenous and Afro-Colombian | 4 | 4 | 16 Very high | Data-coverage threshold; subgroup validation; uncertainty warning | Medium (conditional) | Reduce | Technology company / Ministry |
-| R-02 | Social/Ethical | Exclusion of producers without connectivity or means to record data; advantage to technologicalized holdings | Rural, peasant, Indigenous, and Afro-Colombian communities | 5 | 4 | 20 Very high | Non-digital channels; participatory design; access metric by subgroup | Medium (conditional) | Reduce | Ministry / Federation |
+| R-02 | Social/Ethical | Exclusion of producers without connectivity or means to record data; advantage to technology-intensive holdings | Rural, peasant, Indigenous, and Afro-Colombian communities | 5 | 4 | 20 Very high | Non-digital channels; participatory design; access metric by subgroup | Medium (conditional) | Reduce | Ministry / Federation |
 | R-03 | Ethical/Legal | Disparate-impact discrimination in the prioritization of credit and subsidies; territorial stigmatization | Data subjects prioritized adversely; communities with less data | 4 | 5 | 20 Very high | Defer use; human oversight with override; public criteria; new AIIA (precedents: subsidy-targeting cases without an objection channel, T-312/2021 and Condor and Pérez, 2026) | High (not enabled) | Avoid/defer | Ministry (legal department) |
 | R-04 | Legal/Privacy | Personal and sensitive data processed without documented authorization; secondary reuse by insurers, banks, and buyers | All producer data subjects | 3 | 4 | 12 High | Notice and authorization by purpose; contractual limitation; prohibition of commercial transfer | Medium (conditional) | Reduce | Ministry (legal department) |
 | R-05 | Technical | Model degradation by climate change (distribution drift); outdated recommendations | Producers in climatically variable areas | 3 | 3 | 9 Medium | Drift monitoring; planned retraining; stop criteria | Low–Medium (conditional) | Reduce | Technology company |
@@ -298,7 +298,7 @@ The matrices connect each criterion of the mandatory documents with the report s
 | Source | Principle contributed | Section | Evidence | Remaining uncertainty |
 |---|---|---|---|---|
 | FRAIA (2022) | Rights clusters; four-part process | E, F | Source cited in References | Severity of the impact per cluster not quantified |
-| Flórez Rojas and Vargas Leal (2020) | Risks of AI implementation in the Colombian public sector (techno-fascination, shadow decisions, inconclusive evidence, un-audited automation) | B, D, G | Source cited in References | Preceding Colombian cases do not include agriculture |
+| Flórez Rojas and Vargas Leal (2020) | Risks of AI implementation in the Colombian public sector (techno-fascination, shadow decisions, inconclusive evidence, unaudited automation) | B, D, G | Source cited in References | Preceding Colombian cases do not include agriculture |
 | Coeckelbergh (2024) | The common good and the democratic deficit; active citizenship | Framework 1.12, H | Source cited in References | Deliberation procedure not designed |
 | Mittelstadt et al. (2016) | Accountability and traceability | F.4 | Source cited in References | Attribution chain in consortia not standardized |
 | Doshi et al. (2020) | XAI taxonomy; instance-level explanation | F.2 | Source cited in References | Model explanation method not chosen |
@@ -422,11 +422,11 @@ UNESCO. (2021). *Recommendation on the Ethics of Artificial Intelligence*. https
 
 This assessment follows the structure of AIIA v2.0 (Part A: purpose and necessity, impact, and use assessment; Part B: technical robustness, data governance, risk management, and accountability) and of the FRAIA (four steps: why, which input, which process, how), and operates as a living artifact: it must be reassessed upon a change of model, data, purpose, affected population, or legal framework, and upon a serious incident. Figure 3 summarizes risk treatment and Figure 4 the proposed governance cycle.
 
-![Figure 3. Risk treatment map — AgroClima AI](diagrams/risk-treatment-map.svg)
+![Figure 3. Risk treatment map (AgroClima AI)](diagrams/risk-treatment-map_en.svg)
 
 Source: own elaboration.
 
-![Figure 4. Assessment, conditions, and reassessment cycle — AgroClima AI](diagrams/aiaa-lifecycle.svg)
+![Figure 4. Assessment, conditions, and reassessment cycle (AgroClima AI)](diagrams/aiaa-lifecycle_en.svg)
 
 Source: own elaboration.
 

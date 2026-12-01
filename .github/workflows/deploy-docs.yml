@@ -10,12 +10,11 @@
 #   - Concurrency: un solo despliegue activo a la vez.
 #   - Sin servicios externos de despliegue ni credenciales adicionales.
 #
-# NOTA DE ACTIVACIÓN (repositorio privado): mientras GitHub Pages no esté
-# habilitado en el repositorio, los jobs validate y build ejecutarán con
-# normalidad (el artefacto Pages queda disponible en la ejecución), pero el
-# job deploy fallará. Para activar: Settings > Pages >
-# "Build and deploy through GitHub Actions" y volver a ejecutar el workflow
-# (workflow_dispatch) o hacer un push a main.
+# Notas:
+#   - Pages está habilitado en modo "Build and deploy through GitHub Actions"
+#     (Settings > Pages). El artefato del job build es el que se publica.
+#   - Vale va fijado a una versión concreta (vale-cli/vale v3.29.0) para que
+#     la validación en CI sea reproducible y coincida con la local.
 
 name: Deploy documentation (GitHub Pages)
 
@@ -39,8 +38,9 @@ jobs:
   # ------------------------------------------------------------------
   # Validación de la documentación: corre en push a main, dispatch y
   # pull requests. Verifica archivos requeridos, links relativos,
-  # sintaxis Mermaid básica, SVG bien formados, DOCX legible y el
-  # propio YAML de este flujo. Después valida el estilo con Vale.
+  # sintaxis Mermaid básica, SVG bien formados y el propio YAML de
+  # este flujo. Después valida el estilo con Vale (informe ES con
+  # vale.ini y traducción EN con vale_eng.ini).
   # ------------------------------------------------------------------
   validate:
     runs-on: ubuntu-latest
@@ -56,15 +56,20 @@ jobs:
       - name: Validar documentación y assets
         run: python3 scripts/validate_docs.py
 
-      - name: Validar estilo con Vale (informe ES)
+      - name: Instalar Vale (fijado a v3.29.0)
         run: |
-          curl -sLO https://github.com/ValeStyle/Vale/releases/latest/download/vale_$(uname -s)_x86_64.zip
-          unzip -o vale_*.zip -d vale-bin > /dev/null
+          mkdir -p vale-bin
+          curl -sfL -o vale.tar.gz \
+            https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz
+          tar xzf vale.tar.gz -C vale-bin
           echo "$PWD/vale-bin" >> "$GITHUB_PATH"
-          vale docs/index.md docs/evaluation-process.md docs/diagrams/README.md
+          vale --version
+
+      - name: Validar estilo con Vale (informe ES)
+        run: vale docs/index_es.md docs/diagrams/README.md
 
       - name: Validar estilo con Vale (traducción EN)
-        run: vale --config=vale_eng.ini docs/index_eng.md
+        run: vale --config=vale_eng.ini docs/index.md
 
   # ------------------------------------------------------------------
   # Build del sitio: solo main / workflow_dispatch. Conversión de
@@ -78,7 +83,6 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -100,8 +104,8 @@ jobs:
           path: docs/.output
 
   # ------------------------------------------------------------------
-  # Deploy: solo main / workflow_dispatch. Fallerá hasta que Pages
-  # esté habilitado en el repositorio (ver nota de activación).
+  # Deploy: solo main / workflow_dispatch. Publica el artefato del
+  # job build (Pages en modo "Build and deploy through GitHub Actions").
   # ------------------------------------------------------------------
   deploy:
     if: github.event_name != 'pull_request'

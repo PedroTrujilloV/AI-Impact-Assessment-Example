@@ -225,3 +225,7 @@ __marimo__/
 .DS_Store
 
 .DS_Store/
+
+# Build output del sitio (lo genera scripts/build_site.py; lo sube el
+# workflow de GitHub Pages como artefacto).
+docs/.output/

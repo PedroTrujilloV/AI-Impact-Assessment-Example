@@ -1,0 +1,78 @@
+%%{init: {"themeVariables": {"fontSize": "15px"}, "flowchart": {"rankSpacing": 50, "nodeSpacing": 20}}}%%
+flowchart TB
+    classDef subject fill:#e8f0e8,stroke:#2e7d32,stroke-width:1.5px
+    classDef controller fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef external fill:#f5f5f5,stroke:#777,stroke-dasharray:5 4
+    classDef model fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
+    classDef data fill:#ffffff,stroke:#666
+    classDef output fill:#dbe7f4,stroke:#1a56a0,stroke-width:1.5px
+    classDef risk fill:#fdecea,stroke:#c0392b,stroke-width:2px,stroke-dasharray:5 4
+
+    subgraph SUBJECTS["Data subjects (people) — personal data"]
+        P["Small and medium-sized producers<br/>identity · land · crop · harvest · practices"]
+        E["Extension agents and agricultural technicians<br/>(collectors of records and forms)"]
+        P -- "Completion of forms<br/>(personal data)" --> E
+    end
+
+    subgraph SOURCES["External data sources (third parties)"]
+        EM["Weather<br/>stations"]
+        SAT["Satellite<br/>imagery"]
+        REG["Public agricultural<br/>records"]
+    end
+
+    subgraph MINISTRY["Ministry of Agriculture — Data Controller"]
+        FED["Agricultural federation:<br/>consultation and participation"]
+        MIN["Decides the purposes of processing,<br/>consolidates data, and is accountable"]
+        FED -- "Linking of producers" --> MIN
+    end
+
+    subgraph LAYER["Pilot plan: data and allies"]
+        DT[("Training data<br/>climate, soil, harvests, practices")]
+        DI[("User input data<br/>forms, sowings, pests")]
+        UNI["Public university<br/>(data custodian; independent evaluation)"]
+        TEC["Technology company<br/>(processor; contract to be documented)"]
+    end
+
+    subgraph MODEL["AI model and outputs"]
+        M{{"AgroClima AI model<br/>prediction · classification · prioritization"}}
+        DG[("AI-generated data<br/>recommendations, alerts, scores")]
+        M -- "Outputs" --> DG
+    end
+
+    subgraph RECIPIENTS["Recipients of the outputs"]
+        ENT["Recommendations and alerts<br/>to the producer (extension agent or platform)"]
+        PRIOR["Input for prioritizing credit<br/>and subsidies (expansion, conditional)"]
+        T3["Third parties with POTENTIAL secondary use<br/>(no documented legal basis):<br/>insurers · banks · buyers"]
+    end
+
+    E -- "Records and forms" --> MIN
+    EM --> MIN
+    SAT --> MIN
+    REG --> MIN
+    MIN --> DT
+    MIN --> DI
+    MIN --> UNI
+    MIN --> TEC
+    DT -- "Training" --> M
+    DI -- "Inference / prediction" --> M
+    UNI -. "Audit / evaluation" .-> M
+    TEC -- "Development and maintenance" --> M
+    DG --> ENT
+    DG --> PRIOR
+    DG -. "NOT documented flow: commercial<br/>reuse of the data (R-04)" .-> T3
+
+    %% invisible links only to control the vertical stacking
+    E ~~~ EM
+    E ~~~ SAT
+    E ~~~ REG
+    E ~~~ FED
+    DT ~~~ TEC
+    ENT ~~~ T3
+
+    class P,E subject
+    class MIN,UNI controller
+    class TEC,EM,SAT,REG,FED external
+    class M,DG model
+    class DT,DI data
+    class ENT,PRIOR output
+    class T3 risk

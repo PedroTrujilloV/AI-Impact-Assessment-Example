@@ -1,0 +1,60 @@
+flowchart LR
+    classDef high fill:#fdecea,stroke:#c0392b
+    classDef medium fill:#fff6e0,stroke:#b9770e
+    classDef low fill:#e8f0e8,stroke:#2e7d32
+    classDef treatment fill:#dbe7f4,stroke:#1a56a0,stroke-width:2px
+    classDef controls fill:#f3e5f5,stroke:#6a1b9a
+
+    subgraph INHERENT["Inherent risks of the system"]
+        R01["R-01 Scarce or unrepresentative data<br/>(low data coverage) — VERY HIGH"]
+        R02["R-02 Exclusion of producers without connectivity — VERY HIGH"]
+        R03["R-03 Discrimination in benefit prioritization — VERY HIGH"]
+        R07["R-07 Lack of explanation and due process — VERY HIGH"]
+        R04["R-04 Unauthorized secondary use of data — HIGH"]
+        R09["R-09 Diffuse responsibility among allies — HIGH"]
+        R11["R-11 Transparency non-compliance (Directive 007) — HIGH"]
+        R05["R-05 Model degradation (climate change) — MEDIUM"]
+        R06["R-06 Tension with traditional knowledge — MEDIUM"]
+        R08["R-08 Information security — MEDIUM"]
+        R12["R-12 Loss of institutional trust — MEDIUM"]
+        R10["R-10 Energy and resource footprint — LOW"]
+    end
+
+    subgraph TREATMENT["Risk treatment decision"]
+        AVOID["AVOID / ELIMINATE<br/>do not enable credit and subsidy<br/>prioritization until mitigation<br/>is verified"]
+        REDUCE["REDUCE / MITIGATE<br/>technical, organizational,<br/>legal, and social controls (G)"]
+        ACCEPT["ACCEPT<br/>R-10, with justification,<br/>responsible party, and monitoring"]
+    end
+
+    subgraph CONTROLS["Safeguard groups (Section G)"]
+        G1["G.1 Technical<br/>data coverage threshold · subgroup validation ·<br/>output explanations · logs · security"]
+        G2["G.2 Organizational<br/>AI governance committee · assignment of responsibilities ·<br/>human oversight with real override power · periodic evaluation"]
+        G3["G.3 Legal and procedural<br/>documented authorization · privacy notice · purpose limitation ·<br/>objection channel · publication per Directive 007"]
+        G4["G.4 Social and participatory<br/>prior consultation with ethnic communities · federation participation ·<br/>controlled pilot · non-digital channels"]
+    end
+
+    R03 --> AVOID
+    AVOID --> G3
+    AVOID --> G2
+    R01 --> REDUCE
+    R02 --> REDUCE
+    R04 --> REDUCE
+    R05 --> REDUCE
+    R06 --> REDUCE
+    R07 --> REDUCE
+    R08 --> REDUCE
+    R09 --> REDUCE
+    R11 --> REDUCE
+    R12 --> REDUCE
+    REDUCE --> G1
+    REDUCE --> G2
+    REDUCE --> G3
+    REDUCE --> G4
+    R10 --> ACCEPT
+
+    class R01,R02,R03,R07 high
+    class R04,R09,R11 high
+    class R05,R06,R08,R12 medium
+    class R10 low
+    class AVOID,REDUCE,ACCEPT treatment
+    class G1,G2,G3,G4 controls
