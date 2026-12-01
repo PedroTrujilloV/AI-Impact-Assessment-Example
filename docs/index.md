@@ -238,7 +238,36 @@ The recommendation function is necessary and proportionate in areas with verifie
 
 ## Support: risk register
 
-**Scoring method.** A probability × severity model is used (expert scale, unmeasured): probability (P) and severity (S) from 1 to 5; inherent risk = P × S. Thresholds: 1–4 low; 5–9 medium; 10–15 high; 16–25 very high. Residual risk applies the same formula after discounting *verified* safeguards; as none is verified to date, the residual is stated as "equal to inherent" or as an explicit conditional estimate. It is an assessment method of this report, not a legally prescribed formula. The uncertainty of the scores (expert, unmeasured) and the underlying hypotheses are documented row by row.
+
+**Scoring method.** A model based on probability (likelihood) × severity (an expert-based, rather than measured, scale) is used, where $P$ and $S$ represent probability and severity, respectively, on a scale of 1 to 5.
+
+Inherent Risk:
+
+$$R_{\mathrm{inherent}}=P\times S,\quad P,S\in\{1,2,3,4,5\}$$
+
+Risk Classification Thresholds:
+
+$$
+C(R)=\begin{cases}
+\text{Low}, & 1\leq R\leq 4\\
+\text{Medium}, & 5\leq R\leq 9\\
+\text{High}, & 10\leq R\leq 15\\
+\text{Very high}, & 16\leq R\leq 25
+\end{cases}
+$$
+
+Residual Risk:
+
+$$R_{\mathrm{residual}}=P_r\times S_r$$
+
+Where $P_r$ and $S_r$ represent probability and severity; the same formula is applied after accounting for verified safeguards.
+
+When no safeguards have been verified:
+
+$$R_{\mathrm{residual}}=R_{\mathrm{inherent}}$$
+
+As none are verified at this time, the residual risk is noted as "equal to the inherent risk" or as an explicit conditional estimate.
+This is an evaluation method specific to this report, not a formula prescribed by law. The uncertainty surrounding the scores (which are expert based, not measured) and the underlying assumptions are documented on a row by row basis.
 
 **Nature of the scores.** P is an ordinal rating of *likelihood* (probability of occurrence in the broad sense, and not mathematical probability in [0, 1], per note 2 of the *likelihood* definition in ISO/IEC 31010:2019, which adopts NIST's terminology): therefore **no numerical conversion is applied**, and the product P × S is a semi-quantitative risk index, not a probability. The values are expert judgments grounded in the case-study evidence (the basis for each score is in the register's "Description" column and in the justifications of Section E); for example: R-02 (P=5) because the case documents that not all producers have connectivity or means to record data; R-03 (P=4, S=5) because prioritization is a planned function that profiles individuals and conditions access to essential services, with potentially irreversible harm per sowing cycle; R-05 (P=3, S=3) because the technical team itself acknowledges lower reliability in low-coverage areas. As the case provides no pilot metrics or data inventory (Annex B, gaps 1–3), the scale cannot yet be measured; condition (2) of Section H requires subgroup validation before enabling prioritization. The "conditional" residuals are not calculations over data: they are expert estimates of the risk level *if* the safeguards were implemented and verified.
 
