@@ -1,9 +1,9 @@
 # AI Impact Assessment (in a hypothetical case): AgroClima AI  
 **Pedro Trujillo Vargas**  
 pe.trujillo@uniandes.edu.co  
-**Maestría en Inteligencia Artificial**  
+**MAIA (Artificial Intelligence MS)**  
 **Universidad de Los Andes**  
-**Ética de la IA**  
+**AI Ethics**  
 
 **System assessed:** AgroClima AI, an agricultural recommendation system  
 **Requested by:** Ministry of Agriculture (legal department, ethics committee, and technical team), in alliance with a public university, an agricultural federation, and a technology company  
